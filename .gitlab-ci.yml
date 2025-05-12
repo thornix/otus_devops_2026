@@ -65,6 +65,7 @@ deploy-job:
         sudo docker stop ci-practice || true
         sudo docker rm ci-practice || true
         sudo docker pull $DOCKER_IMAGE_PROD
+        sudo docker run -itd -p 8000:8000 $DOCKER_IMAGE_PROD
       "
     - echo "Deployment complete"
   tags:
