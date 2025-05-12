@@ -59,12 +59,11 @@ deploy-job:
     - echo "Deploying image $DOCKER_IMAGE_PROD"
     - |
       ssh -i ~/.ssh/key $DEPLOY_HOST "
-        apt install docker.io -y
-        docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-        docker stop ci-practice || true
-        docker rm ci-practice || true
-        docker pull $DOCKER_IMAGE_PROD
-        docker run -d --name ci-practice -p 8000:8000 $DOCKER_IMAGE_PROD
+        sudo apt install docker.io -y
+        sudo docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+        sudo docker stop ci-practice || true
+        sudo docker rm ci-practice || true
+        sudo docker pull $DOCKER_IMAGE_PROD
       "
     - echo "Deployment complete"
   tags:
