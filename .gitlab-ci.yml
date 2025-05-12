@@ -18,7 +18,8 @@ lint-job:
     - *before-script
   script:
     - pylint src tests
-
+  tags:
+    - testing
 test-job:
   stage: test
   image: $DOCKER_IMAGE_TEST
@@ -26,6 +27,8 @@ test-job:
     - *before-script
   script:
     - pytest --cov=src tests
+  tags:
+    - testing
 
 build-job:
   stage: build
@@ -38,7 +41,8 @@ build-job:
       --context "${CI_PROJECT_DIR}"
       --dockerfile "${CI_PROJECT_DIR}/Dockerfile"
       --destination "${DOCKER_IMAGE_PROD}"
-
+  tags:
+    - testing
 deploy-job:
   stage: deploy
   image: alpine:latest
@@ -62,3 +66,5 @@ deploy-job:
         docker run -d --name ci-practice -p 8000:8000 $DOCKER_IMAGE_PROD
       "
     - echo "Deployment complete"
+  tags:
+    - testing
