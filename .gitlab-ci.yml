@@ -5,8 +5,10 @@ stages:
   - deploy
 
 variables:
-  DOCKER_IMAGE_TEST: ${CI_REGISTRY_IMAGE}:test
-  DOCKER_IMAGE_PROD: ${CI_REGISTRY_IMAGE}:${CI_COMMIT_SHA}
+ # DOCKER_IMAGE_TEST: ${CI_REGISTRY_IMAGE}:test
+ # DOCKER_IMAGE_PROD: ${CI_REGISTRY_IMAGE}:${CI_COMMIT_SHA}
+ DOCKER_IMAGE_TEST: python:3.x-slim
+ DOCKER_IMAGE_PROD: python:3.x-slim
 
 .before-script: &before-script
   - export PYTHONPATH=$(pwd)
