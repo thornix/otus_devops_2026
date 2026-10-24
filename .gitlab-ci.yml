@@ -11,6 +11,7 @@ variables:
  DOCKER_IMAGE_PROD: python:3.12-slim
 
 .before-script: &before-script
+  - echo "10.10.1.107 gitlab.qimix.ru" >> /etc/hosts
   - export PYTHONPATH=$(pwd)
   - pip install -r requirements.txt
 
