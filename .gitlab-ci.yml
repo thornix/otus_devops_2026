@@ -9,7 +9,7 @@ variables:
  # DOCKER_IMAGE_PROD: ${CI_REGISTRY_IMAGE}:${CI_COMMIT_SHA}
  DOCKER_IMAGE_TEST: python:3.12-slim
  DOCKER_IMAGE_PROD: python:3.12-slim
- DOCKER_IMAGE_PROD_destination: nexus.qimix.ru/demo_app:latest
+ DOCKER_IMAGE_PROD_DEST: nexus.qimix.ru/demo_app:latest
 
 
 .before-script: &before-script
@@ -47,7 +47,7 @@ build-job:
     - /kaniko/executor
       --context "${CI_PROJECT_DIR}"
       --dockerfile "${CI_PROJECT_DIR}/Dockerfile"
-      --destination "${DOCKER_IMAGE_PROD_destination}"
+      --destination "${DOCKER_IMAGE_PROD_DEST}"
   tags:
     - docker
 
