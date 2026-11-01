@@ -47,7 +47,7 @@ build-job:
     - /kaniko/executor
       --context "${CI_PROJECT_DIR}"
       --dockerfile "${CI_PROJECT_DIR}/Dockerfile"
-      --destination "${DOCKER_IMAGE_PROD}"
+      --destination "${DOCKER_IMAGE_PROD_destination}"
   tags:
     - docker
 
