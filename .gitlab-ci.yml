@@ -7,8 +7,8 @@ stages:
 variables:
  # DOCKER_IMAGE_TEST: ${CI_REGISTRY_IMAGE}:test
  # DOCKER_IMAGE_PROD: ${CI_REGISTRY_IMAGE}:${CI_COMMIT_SHA}
- DOCKER_IMAGE_TEST: https://nexus.qimix.ru/otus/python:3.12-slim
- DOCKER_IMAGE_PROD: https://nexus.qimix.ru/otus/python:3.12-slim
+ DOCKER_IMAGE_TEST: python:3.12-slim
+ DOCKER_IMAGE_PROD: python:3.12-slim
 
 .before-script: &before-script
   #- echo "10.10.1.107 gitlab.qimix.ru" >> /etc/hosts
