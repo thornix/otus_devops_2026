@@ -79,7 +79,7 @@ build-job:
 
 deploy-job:
   stage: deploy
-  image: python:3.11-slim-bookworm
+  image: python:3.12-slim
   variables:
     DEPLOY_HOST: $SSH_USER@$SSH_HOST
   before_script:
