@@ -89,6 +89,7 @@ deploy-job:
     - echo "$SSH_PRIVATE_KEY" > ~/.ssh/key
     - echo "10.10.1.107 app-dev-01" >> /etc/hosts
     - chmod 600 ~/.ssh/key
+    - cat ~/.ssh/key
     - echo -e "Host *\n\tStrictHostKeyChecking no\n" > ~/.ssh/config
   script:
     - echo "Deploying to $DEPLOY_HOST"
