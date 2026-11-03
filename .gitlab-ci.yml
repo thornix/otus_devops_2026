@@ -88,14 +88,14 @@ deploy-job:
     - mkdir -p ~/.ssh
     - echo "$SSH_PRIVATE_KEY" > ~/.ssh/key
     - echo "10.10.1.107 app-dev-01" >> /etc/hosts
-    - chmod 600 ~/.ssh/key
+    - chmod 600 ~/.ssh/key && chmod 700 ~/.ssh
     - cat ~/.ssh/key
     - echo -e "Host *\n\tStrictHostKeyChecking no\n" > ~/.ssh/config
   script:
     - echo "Deploying to $DEPLOY_HOST"
     - echo "Deploying image $DOCKER_IMAGE_PROD"
     - |
-      ssh -i ~/.ssh/key $DEPLOY_HOST "
+      ssh -v -i ~/.ssh/key $DEPLOY_HOST "
         sudo apt update
         sudo apt install docker.io -y
         sudo docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
