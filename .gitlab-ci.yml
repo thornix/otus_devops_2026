@@ -101,7 +101,7 @@ deploy-job:
         sudo docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
         sudo docker stop ci-practice || true
         sudo docker rm ci-practice || true
-        sudo docker pull $DOCKER_IMAGE_PROD
+        sudo docker pull $DOCKER_IMAGE_PROD_DEST
         sudo docker run -itd -p 8000:8000 --name ci-practice $DOCKER_IMAGE_PROD_DEST
       "
     - echo "Deployment complete"
