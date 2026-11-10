@@ -107,3 +107,5 @@ deploy-job:
     - echo "Deployment complete"
   tags:
     - docker
+  rules:
+    when: manual
