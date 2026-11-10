@@ -108,4 +108,5 @@ deploy-job:
   tags:
     - docker
   rules:
-    when: manual
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: manual
