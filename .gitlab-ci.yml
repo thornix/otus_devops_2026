@@ -107,6 +107,3 @@ deploy-job:
     - echo "Deployment complete"
   tags:
     - docker
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
-      when: manual
