@@ -79,7 +79,7 @@ build-job:
 
 deploy-job:
   stage: deploy
-  image: python:3.12-slim
+  image: DOCKER_IMAGE_PROD_DEST
   variables:
     DEPLOY_HOST: $SSH_USER@$SSH_HOST
   before_script:
@@ -93,7 +93,7 @@ deploy-job:
     - echo -e "Host *\n\tStrictHostKeyChecking no\n" > ~/.ssh/config
   script:
     - echo "Deploying to $DEPLOY_HOST"
-    - echo "Deploying image $DOCKER_IMAGE_PROD"
+    - echo "Deploying image $DOCKER_IMAGE_PROD_DEST"
     - |
       ssh -v -i ~/.ssh/key $DEPLOY_HOST "
         sudo apt update
@@ -101,8 +101,8 @@ deploy-job:
         sudo docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
         sudo docker stop ci-practice || true
         sudo docker rm ci-practice || true
-        sudo docker pull $DOCKER_IMAGE_PROD
-        sudo docker run -itd -p 8000:8000 --name ci-practice $DOCKER_IMAGE_PROD
+        sudo docker pull $DOCKER_IMAGE_PROD_DEST
+        sudo docker run -itd -p 8000:8000 --name ci-practice $DOCKER_IMAGE_PROD_DEST
       "
     - echo "Deployment complete"
   tags:
