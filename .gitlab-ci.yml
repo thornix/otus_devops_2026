@@ -48,7 +48,7 @@ build-job:
       --context "${CI_PROJECT_DIR}"
       --skip-tls-verify-registry=nexus.qimix.ru
       --dockerfile "${CI_PROJECT_DIR}/Dockerfile"
-      --destination "${DOCKER_IMAGE_PROD_DEST}"
+      --destination "${DOCKER_IMAGE_PROD_DEST}" #куда пушить
 
   tags:
     - docker
