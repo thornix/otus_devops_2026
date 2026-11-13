@@ -12,4 +12,4 @@ def health_check():
     """
     Health check endpoint.
     """
-    return {"status": "Hello World!"}
+    return {"status": "Hello World! Have a good day!"}
