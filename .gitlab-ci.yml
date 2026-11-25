@@ -13,7 +13,6 @@ variables:
 
 
 .before-script: &before-script
-  #- echo "10.10.1.107 gitlab.qimix.ru" >> /etc/hosts
   - export PYTHONPATH=$(pwd)
   - pip install -r requirements.txt
 
