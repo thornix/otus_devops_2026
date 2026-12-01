@@ -7,9 +7,6 @@ stages:
 variables:
  DOCKER_IMAGE: python:3.12-slim
  DOCKER_IMAGE_BUILD: ${CI_REGISTRY_IMAGE}:${CI_COMMIT_SHA}
-# DOCKER_IMAGE_TEST: python:3.12-slim
-# DOCKER_IMAGE_BUILD: nexus.qimix.ru/demo_app:${CI_COMMIT_SHA}
-
 
 .before-script: &before-script
   - export PYTHONPATH=$(pwd)
