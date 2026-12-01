@@ -84,7 +84,7 @@ deploy-job:
     - apt-get install -y --no-install-recommends openssh-client
     - mkdir -p ~/.ssh
     - echo "$SSH_PRIVATE_KEY" > ~/.ssh/key
-#    - echo "10.10.1.173 app-dev-01" >> /etc/hosts
+    - echo "10.10.1.173 app-dev-01" >> /etc/hosts
     - chmod 600 ~/.ssh/key && chmod 700 ~/.ssh
     - cat ~/.ssh/key
     - echo -e "Host *\n\tStrictHostKeyChecking no\n" > ~/.ssh/config
