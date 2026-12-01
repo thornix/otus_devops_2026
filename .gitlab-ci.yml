@@ -7,9 +7,9 @@ stages:
 variables:
  # DOCKER_IMAGE_TEST: ${CI_REGISTRY_IMAGE}:test
  # DOCKER_IMAGE_PROD: ${CI_REGISTRY_IMAGE}:${CI_COMMIT_SHA}
- DOCKER_IMAGE_TEST: python:3.12-slim
- DOCKER_IMAGE_PROD: python:3.12-slim
- DOCKER_IMAGE_PROD_DEST: nexus.qimix.ru/demo_app:latest
+ # DOCKER_IMAGE_TEST: python:3.12-slim
+ DOCKER_IMAGE: python:3.12-slim
+ DOCKER_IMAGE_BUILD: nexus.qimix.ru/demo_app:latest
 
 
 .before-script: &before-script
@@ -18,7 +18,7 @@ variables:
 
 lint-job:
   stage: lint
-  image: $DOCKER_IMAGE_TEST
+  image: $DOCKER_IMAGE
   before_script:
     - *before-script
   script:
@@ -28,7 +28,7 @@ lint-job:
 
 test-job:
   stage: test
-  image: $DOCKER_IMAGE_TEST
+  image: $DOCKER_IMAGE
   before_script:
     - *before-script
   script:
@@ -47,8 +47,7 @@ build-job:
       --context "${CI_PROJECT_DIR}"
       --skip-tls-verify-registry=nexus.qimix.ru
       --dockerfile "${CI_PROJECT_DIR}/Dockerfile"
-      --destination "${DOCKER_IMAGE_PROD_DEST}" #куда пушить
-
+      --destination "${DOCKER_IMAGE_BUILD}" #куда пушить
   tags:
     - docker
 
@@ -78,7 +77,7 @@ build-job:
 
 deploy-job:
   stage: deploy
-  image: $DOCKER_IMAGE_PROD_DEST
+  image: $DOCKER_IMAGE_BUILD
   variables:
     DEPLOY_HOST: $SSH_USER@$SSH_HOST
   before_script:
@@ -92,7 +91,7 @@ deploy-job:
     - echo -e "Host *\n\tStrictHostKeyChecking no\n" > ~/.ssh/config
   script:
     - echo "Deploying to $DEPLOY_HOST"
-    - echo "Deploying image $DOCKER_IMAGE_PROD_DEST"
+    - echo "Deploying image $DOCKER_IMAGE_BUILD"
     - |
       ssh -v -i ~/.ssh/key $DEPLOY_HOST "
         sudo apt update
@@ -100,8 +99,8 @@ deploy-job:
         sudo docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
         sudo docker stop ci-practice || true
         sudo docker rm ci-practice || true
-        sudo docker pull $DOCKER_IMAGE_PROD_DEST
-        sudo docker run -itd -p 8000:8000 --name ci-practice $DOCKER_IMAGE_PROD_DEST
+        sudo docker pull $DOCKER_IMAGE_BUILD
+        sudo docker run -itd -p 8000:8000 --name ci-practice $DOCKER_IMAGE_BUILD
       "
     - echo "Deployment complete"
   tags:
